@@ -1,7 +1,6 @@
-
-# Basic card class
+RANKS# Basic card class
 class Card:
-    # Holds blackjack values for ranks
+    # Holds blackjack values for RANKS
     card_values = {
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
@@ -44,6 +43,26 @@ class Card:
 
         if self._value == 11:
             self._value = 1
+
+
+class Deck:
+    RANKS = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace")
+    SUITS = ("heart", "spade", "diamond", "club")
+    
+    def __init__(self):
+        self._cards = [
+            Card(rank, suit) 
+            for rank in self.RANKS
+            for suit in self.SUITS]
+    
+    def __str__(self):
+        return f"Deck with {len(self._cards)} cards remaining"
+    
+    def __repr__(self):
+        return f"Deck(cards={len(self._cards)})"
+    
+    def __len__(self):
+        return len(self._cards)
 
 
 
