@@ -10,17 +10,43 @@ class Card:
         "king": 10, "ace": 11}
 
     # Dunder methods
+
     def __init__(self, rank, suit):
-        self.rank = rank
-        self.suit = suit
+        self._rank = rank
+        self._suit = suit
+        self._value = self.card_values[rank]
 
     def __str__(self):
-        return f"{self.rank.title()} of {self.suit.title()}s"
+        return f"{self._rank.title()} of {self._suit.title()}s"
     
     # Retrieve methods
-    def get_value(self):
-        return self.card_values[self.rank]
 
+    @property # Decorator to make it read only
+    def value(self):
+        return self._value
+    
+    @property
+    def rank(self):
+        return self._rank
+    
+    @property
+    def suit(self):
+        return self._suit
+    
+    # Other Methods
+
+    def change_ace_value(self): # Changes ace value for specific card
+        if self._rank != "ace": # Checks the card is an Ace
+            raise ValueError("You can only change the ace value of an ace")
+
+        if self._value == 11:
+            self._value = 1
+        
 if __name__ == "__main__":
     c1 = Card("ace", "heart")
+    c2 = Card("ace", "club")
     print(c1)
+    print(f"{c1} values is {c1.value}")
+    c1.change_ace_value()
+    print(f"{c1} values is {c1.value}")
+    print(f"{c2} values is {c2.value}")
