@@ -19,6 +19,9 @@ class Card:
     def __str__(self):
         return f"{self._rank.title()} of {self._suit.title()}s"
     
+    def __repr__(self):
+        return f"Card(rank = {self._rank}, suit = {self._suit}, value = {self._value})"
+    
     # Retrieve methods
 
     @property # Decorator to make it read only
@@ -41,12 +44,8 @@ class Card:
 
         if self._value == 11:
             self._value = 1
-        
+
+
+
 if __name__ == "__main__":
-    c1 = Card("ace", "heart")
-    c2 = Card("ace", "club")
-    print(c1)
-    print(f"{c1} values is {c1.value}")
-    c1.change_ace_value()
-    print(f"{c1} values is {c1.value}")
-    print(f"{c2} values is {c2.value}")
+    pass
