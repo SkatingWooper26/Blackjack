@@ -1,26 +1,39 @@
-RANKS# Basic card class
+import random
+
+# Basic card class
 class Card:
-    # Holds blackjack values for RANKS
-    card_values = {
+    # Holds blackjack values for ranks
+    CARD_VALUES = {
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 10, "queen": 10,
         "king": 10, "ace": 11}
 
+    SUIT_VALUES = {"heart": 0, "spade": 1,
+                   "diamond": 2, "club": 3}
+
     # Dunder methods
 
     def __init__(self, rank, suit):
         self._rank = rank
         self._suit = suit
-        self._value = self.card_values[rank]
+        self._value = self.CARD_VALUES[rank]
 
     def __str__(self):
         return f"{self._rank.title()} of {self._suit.title()}s"
     
     def __repr__(self):
         return f"Card(rank = {self._rank}, suit = {self._suit}, value = {self._value})"
+
     
+    def __lt__(self, other):
+        if not isinstance(other, Card):
+            raise TypeError("Cannot compare Card with non-Card object")
+
+        if self._value == other._value:
+            return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other._suit]
+        return self._value < other._value
     # Retrieve methods
 
     @property # Decorator to make it read only
@@ -52,19 +65,36 @@ class Deck:
     def __init__(self):
         self._cards = [
             Card(rank, suit) 
-            for rank in self.RANKS
-            for suit in self.SUITS]
+            for suit in self.SUITS
+            for rank in self.RANKS]
     
+    # Dunder methods
+
     def __str__(self):
         return f"Deck with {len(self._cards)} cards remaining"
     
     def __repr__(self):
-        return f"Deck(cards={len(self._cards)})"
+        return f"Deck(cards={self._cards})"
     
     def __len__(self):
         return len(self._cards)
 
+    # Other Methods
+
+    def shuffle(self):
+        random.shuffle(self._cards)
+
+    def sort(self):
+        self._cards.sort()
+
 
 
 if __name__ == "__main__":
-    pass
+    deck = Deck()
+    print(deck.__repr__())
+    print()
+    deck.shuffle()
+    print(deck.__repr__())
+    print()
+    deck.sort()
+    print(deck.__repr__())
