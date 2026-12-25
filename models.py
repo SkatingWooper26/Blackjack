@@ -63,10 +63,8 @@ class Deck:
     SUITS = ("heart", "spade", "diamond", "club")
     
     def __init__(self):
-        self._cards = [
-            Card(rank, suit) 
-            for suit in self.SUITS
-            for rank in self.RANKS]
+        self._cards = []
+        self.reset()
     
     # Dunder methods
 
@@ -87,6 +85,14 @@ class Deck:
     def sort(self):
         self._cards.sort()
 
+    def deal_card(self):
+        return self._cards.pop()
+
+    def reset(self):
+        self._cards = [
+                    Card(rank, suit) 
+                    for suit in self.SUITS
+                    for rank in self.RANKS]
 
 
 if __name__ == "__main__":
