@@ -36,7 +36,7 @@ class Card:
     
     def __lt__(self, other: Card):
         if not isinstance(other, Card):
-            raise TypeError("Cannot compare Card with non-Card object")
+            raise NotImplemented("Card object must be compared with other card object")
 
         if self._value == other._value:
             return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other.suit]
@@ -94,7 +94,11 @@ class Deck:
         self._cards.sort()
 
     def deal_card(self, amount: int):
-        return self._cards.pop()
+        if amount <= 0 :
+            raise ValueError("Cannot draw a negative amount of cards from the deck")
+        if amount > len(self._cards):
+            raise ValueError("Cannot draw more cards then there are in deck")
+        return [self._cards.pop() for _ in range(amount)]
 
     def reset(self):
         self._cards: list = [
