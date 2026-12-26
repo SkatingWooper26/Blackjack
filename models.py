@@ -2,23 +2,30 @@ import random
 
 # Basic card class
 class Card:
-    # Holds blackjack values for ranks
-    CARD_VALUES = {
+    # Holds blackjack values for ranks (and sorting)
+    BLACKJACK_VALUES = {
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 10, "queen": 10,
         "king": 10, "ace": 11}
 
+    SORTING_VALUES = {
+        "2": 2, "3": 3, "4": 4,
+        "5": 5, "6": 6, "7": 7,
+        "8": 8, "9": 9, "10": 10,
+        "jack": 11, "queen": 13,
+        "king": 13, "ace": 14}
+
     SUIT_VALUES = {"heart": 0, "spade": 1,
                    "diamond": 2, "club": 3}
 
     # Dunder methods
 
-    def __init__(self, rank, suit):
+    def __init__(self, rank: str, suit: str):
         self._rank = rank
         self._suit = suit
-        self._value = self.CARD_VALUES[rank]
+        self._value = self.BLACKJACK_VALUES[rank]
 
     def __str__(self):
         return f"{self._rank.title()} of {self._suit.title()}s"
@@ -27,13 +34,14 @@ class Card:
         return f"Card(rank = {self._rank}, suit = {self._suit}, value = {self._value})"
 
     
-    def __lt__(self, other):
+    def __lt__(self, other: Card):
         if not isinstance(other, Card):
             raise TypeError("Cannot compare Card with non-Card object")
 
         if self._value == other._value:
-            return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other._suit]
-        return self._value < other._value
+            return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other.suit]
+        return self.SORTTING_VALUE[self._suit] < self.SORTTING_VALUE[other.suit]
+    
     # Retrieve methods
 
     @property # Decorator to make it read only
@@ -59,11 +67,11 @@ class Card:
 
 
 class Deck:
-    RANKS = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace")
-    SUITS = ("heart", "spade", "diamond", "club")
+    RANKS: tuple = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace")
+    SUITS: tuple = ("heart", "spade", "diamond", "club")
     
     def __init__(self):
-        self._cards = []
+        self._cards: list = []
         self.reset()
     
     # Dunder methods
@@ -85,11 +93,11 @@ class Deck:
     def sort(self):
         self._cards.sort()
 
-    def deal_card(self):
+    def deal_card(self, amount: int):
         return self._cards.pop()
 
     def reset(self):
-        self._cards = [
+        self._cards: list = [
                     Card(rank, suit) 
                     for suit in self.SUITS
                     for rank in self.RANKS]
