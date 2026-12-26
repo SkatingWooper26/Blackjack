@@ -1,24 +1,25 @@
 import random
 
+
 # Basic card class
 class Card:
     # Holds blackjack values for ranks (and sorting)
-    BLACKJACK_VALUES = {
+    BLACKJACK_VALUES = frozendict({
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 10, "queen": 10,
-        "king": 10, "ace": 11}
+        "king": 10, "ace": 11})
 
-    SORTING_VALUES = {
+    SORTING_VALUES = frozendict({
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 11, "queen": 13,
-        "king": 13, "ace": 14}
+        "king": 13, "ace": 14})
 
-    SUIT_VALUES = {"heart": 0, "spade": 1,
-                   "diamond": 2, "club": 3}
+    SUIT_VALUES = frozendict({"heart": 0, "spade": 1,
+                   "diamond": 2, "club": 3})
 
     # Dunder methods
 
@@ -36,7 +37,7 @@ class Card:
     
     def __lt__(self, other: Card):
         if not isinstance(other, Card):
-            raise NotImplemented("Card object must be compared with other card object")
+            raise NotImplementedError("Card object must be compared with other card object")
 
         if self._value == other._value:
             return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other.suit]
