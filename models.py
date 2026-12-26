@@ -93,7 +93,7 @@ class Deck:
     def sort(self):
         self._cards.sort()
 
-    def deal_card(self, amount: int):
+    def draw(self, amount: int):
         if amount <= 0 :
             raise ValueError("Cannot draw a negative amount of cards from the deck")
         if amount > len(self._cards):
