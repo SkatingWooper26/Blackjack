@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/cardgame/__init__.py
+src/cardgame.egg-info/PKG-INFO
+src/cardgame.egg-info/SOURCES.txt
+src/cardgame.egg-info/dependency_links.txt
+src/cardgame.egg-info/top_level.txt
+src/cardgame/cards/__init__.py
+src/cardgame/cards/card.py
+src/cardgame/cards/deck.py
+src/cardgame/cards/hand.py
+src/cardgame/people/__init__.py
+src/cardgame/people/person.py
