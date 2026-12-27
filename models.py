@@ -114,11 +114,19 @@ class Hand:
 
     def __init__(self):
         self._cards = []
+        self._total = 0
 
     def __str__(self):
         if not self._cards:
             return "Empty Hand"
         return ", ".join(str(card) for card in self._cards)
+    
+    # Properties
+
+    @property
+    def total(self):
+        self.calculate_total()
+        return self._total    
 
     # Other methods
 
@@ -131,6 +139,9 @@ class Hand:
             else:
                 raise ValueError("Unexpected item added to hand class")
 
+    def calculate_total(self):
+        self._total = sum(card.value for card in self._cards)
+
 if __name__ == "__main__":
     deck = Deck()
     deck.shuffle()
@@ -138,3 +149,4 @@ if __name__ == "__main__":
     print(hand)
     hand.add_card(deck.draw(2))
     print(hand)
+    print(hand.total)
