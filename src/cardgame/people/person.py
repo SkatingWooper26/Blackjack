@@ -9,6 +9,9 @@ class Person:
         self._name = name
         self._hand = Hand()
 
+    def __str__(self) -> str:
+        return f"{self._name}: {self._hand}"
+
     # Properties
 
     @property

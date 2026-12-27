@@ -5,4 +5,4 @@ deck = Deck()
 player = Person("Player")
 
 player.add_cards(deck.draw(2))
-print(player._hand._cards)
+print(player)
