@@ -111,20 +111,30 @@ class Deck:
 class Hand:
 
     # Dunder methods
-    
+
     def __init__(self):
         self._cards = []
 
     def __str__(self):
-        return " ".join(self._cards)
+        if not self._cards:
+            return "Empty Hand"
+        return ", ".join(str(card) for card in self._cards)
 
+    # Other methods
+
+    def add_card(self, cards: list[Card | None]):
+        for card in cards:
+            if isinstance(card, Card):
+                self._cards.append(card)
+            elif card is None:
+                pass
+            else:
+                raise ValueError("Unexpected item added to hand class")
 
 if __name__ == "__main__":
     deck = Deck()
-    print(deck.__repr__())
-    print()
     deck.shuffle()
-    print(deck.__repr__())
-    print()
-    deck.sort()
-    print(deck.__repr__())
+    hand = Hand()
+    print(hand)
+    hand.add_card(deck.draw(2))
+    print(hand)
