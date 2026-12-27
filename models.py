@@ -4,22 +4,22 @@ import random
 # Basic card class
 class Card:
     # Holds blackjack values for ranks (and sorting)
-    BLACKJACK_VALUES = frozendict({
+    BLACKJACK_VALUES = {
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 10, "queen": 10,
-        "king": 10, "ace": 11})
+        "king": 10, "ace": 11}
 
-    SORTING_VALUES = frozendict({
+    SORTING_VALUES = {
         "2": 2, "3": 3, "4": 4,
         "5": 5, "6": 6, "7": 7,
         "8": 8, "9": 9, "10": 10,
         "jack": 11, "queen": 13,
-        "king": 13, "ace": 14})
+        "king": 13, "ace": 14}
 
-    SUIT_VALUES = frozendict({"heart": 0, "spade": 1,
-                   "diamond": 2, "club": 3})
+    SUIT_VALUES = {"heart": 0, "spade": 1,
+                   "diamond": 2, "club": 3}
 
     # Dunder methods
 
@@ -41,13 +41,17 @@ class Card:
 
         if self._value == other._value:
             return self.SUIT_VALUES[self._suit] < self.SUIT_VALUES[other.suit]
-        return self.SORTTING_VALUE[self._suit] < self.SORTTING_VALUE[other.suit]
+        return self.SORTING_VALUES[self._rank] < self.SORTING_VALUES[other.rank]
     
     # Retrieve methods
 
     @property # Decorator to make it read only
     def value(self) -> int:
         return self._value
+
+    @property
+    def is_ace(self) -> bool:
+        return self._rank == "ace"
     
     @property
     def rank(self) -> str:
@@ -115,8 +119,9 @@ class Hand:
     def __init__(self) -> None:
         self._cards = []
         self._total = 0
+        self._playable = True
 
-    def __str__(self) -> None:
+    def __str__(self) -> str:
         if not self._cards:
             return "Empty Hand"
         return ", ".join(str(card) for card in self._cards)
@@ -124,11 +129,15 @@ class Hand:
     # Properties
 
     @property
+    def playable(self) -> bool:
+        return self._playable
+
+    @property
     def total(self) -> int:
         return self._total
 
     @property
-    def cards(self) -> int:
+    def cards(self) -> list[Card]:
         return self._cards
     
     # Other methods
@@ -156,6 +165,13 @@ class Hand:
 
     def calculate_total(self) -> None:
         self._total = sum(card.value for card in self._cards)
+        aces = sum(card.is_ace for card in self._cards)
+
+        while self._total > 21 and aces > 0:
+            self._total -= 10
+            aces -= 1
+
+        self._playable = self._total <= 21
 
 
 if __name__ == "__main__":
@@ -170,5 +186,7 @@ if __name__ == "__main__":
     print(hand.total)
     hand.clear()
     print(hand.total)
-    hand.add_cards(deck.draw(2))
-    hand.remove_card(index = 0)
+    hand.add_cards([Card("ace", "heart"), Card("king", "club"), Card("2", "spade")])
+    print(hand)
+    print(hand.total)
+    print(hand.playable)
