@@ -23,19 +23,19 @@ class Card:
 
     # Dunder methods
 
-    def __init__(self, rank: str, suit: str):
+    def __init__(self, rank: str, suit: str) -> None:
         self._rank = rank
         self._suit = suit
         self._value = self.BLACKJACK_VALUES[rank]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self._rank.title()} of {self._suit.title()}s"
     
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Card(rank = {self._rank}, suit = {self._suit}, value = {self._value})"
 
     
-    def __lt__(self, other: Card):
+    def __lt__(self, other: Card) -> bool:
         if not isinstance(other, Card):
             raise NotImplementedError("Card object must be compared with other card object")
 
@@ -46,15 +46,15 @@ class Card:
     # Retrieve methods
 
     @property # Decorator to make it read only
-    def value(self):
+    def value(self) -> int:
         return self._value
     
     @property
-    def rank(self):
+    def rank(self) -> str:
         return self._rank
     
     @property
-    def suit(self):
+    def suit(self) -> str:
         return self._suit
     
     # Other Methods
@@ -71,37 +71,37 @@ class Deck:
     RANKS: tuple = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace")
     SUITS: tuple = ("heart", "spade", "diamond", "club")
     
-    def __init__(self):
+    def __init__(self) -> None:
         self._cards: list = []
         self.reset()
     
     # Dunder methods
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Deck with {len(self._cards)} cards remaining"
     
-    def __repr__(self):
-        return f"Deck(cards={self._cards})"
+    def __repr__(self) -> str:
+        return f"Deck(cards={self._cards!r})"
     
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._cards)
 
     # Other Methods
 
-    def shuffle(self):
+    def shuffle(self) -> None:
         random.shuffle(self._cards)
 
-    def sort(self):
+    def sort(self) -> None:
         self._cards.sort()
 
-    def draw(self, amount: int):
+    def draw(self, amount: int = 1) -> list[Card]:
         if amount <= 0 :
             raise ValueError("Cannot draw a negative amount of cards from the deck")
         if amount > len(self._cards):
             raise ValueError("Cannot draw more cards then there are in deck")
         return [self._cards.pop() for _ in range(amount)]
 
-    def reset(self):
+    def reset(self) -> None:
         self._cards: list = [
                     Card(rank, suit) 
                     for suit in self.SUITS
@@ -112,34 +112,38 @@ class Hand:
 
     # Dunder methods
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._cards = []
         self._total = 0
 
-    def __str__(self):
+    def __str__(self) -> None:
         if not self._cards:
             return "Empty Hand"
         return ", ".join(str(card) for card in self._cards)
     
-    # Properties
+    # Propertiesb
 
     @property
-    def total(self):
-        self.calculate_total()
-        return self._total    
+    def total(self) -> int:
+        return self._total
 
+    @property
+    def cards(self) -> int:
+        return self._cards
+    
     # Other methods
 
-    def add_card(self, cards: list[Card | None]):
+    def add_cards(self, cards: list[Card | None]) -> None:
         for card in cards:
             if isinstance(card, Card):
                 self._cards.append(card)
+                self.calculate_total()
             elif card is None:
                 pass
             else:
                 raise ValueError("Unexpected item added to hand class")
 
-    def calculate_total(self):
+    def calculate_total(self) -> None:
         self._total = sum(card.value for card in self._cards)
 
 if __name__ == "__main__":
@@ -147,6 +151,6 @@ if __name__ == "__main__":
     deck.shuffle()
     hand = Hand()
     print(hand)
-    hand.add_card(deck.draw(2))
+    hand.add_cards(deck.draw(2))
     print(hand)
     print(hand.total)
