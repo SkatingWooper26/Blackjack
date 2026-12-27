@@ -109,9 +109,14 @@ class Deck:
 
 
 class Hand:
-    def __init__(self, deck_ref: Deck):
+
+    # Dunder methods
+    
+    def __init__(self):
         self._cards = []
-        self._deck_ref = deck_ref
+
+    def __str__(self):
+        return " ".join(self._cards)
 
 
 if __name__ == "__main__":
