@@ -121,7 +121,7 @@ class Hand:
             return "Empty Hand"
         return ", ".join(str(card) for card in self._cards)
     
-    # Propertiesb
+    # Properties
 
     @property
     def total(self) -> int:
@@ -143,8 +143,14 @@ class Hand:
             else:
                 raise ValueError("Unexpected item added to hand class")
 
+    def remove_card(self, index: int = -1) -> Card:
+        removed_card = self._cards.pop(index)
+        self.calculate_total()
+        return removed_card
+    
     def calculate_total(self) -> None:
         self._total = sum(card.value for card in self._cards)
+
 
 if __name__ == "__main__":
     deck = Deck()
@@ -153,4 +159,6 @@ if __name__ == "__main__":
     print(hand)
     hand.add_cards(deck.draw(2))
     print(hand)
+    print(hand.total)
+    print(f"Removed {hand.remove_card()}")
     print(hand.total)
