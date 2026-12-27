@@ -144,10 +144,16 @@ class Hand:
                 raise ValueError("Unexpected item added to hand class")
 
     def remove_card(self, index: int = -1) -> Card:
+        if not ( len(self._cards) * -1 < index < len(self._cards)):
+            raise IndexError(f"Index must be within the hands range: {index}")
         removed_card = self._cards.pop(index)
         self.calculate_total()
         return removed_card
-    
+
+    def clear(self) -> None:
+        self._cards.clear()
+        self.calculate_total()
+
     def calculate_total(self) -> None:
         self._total = sum(card.value for card in self._cards)
 
@@ -162,3 +168,7 @@ if __name__ == "__main__":
     print(hand.total)
     print(f"Removed {hand.remove_card()}")
     print(hand.total)
+    hand.clear()
+    print(hand.total)
+    hand.add_cards(deck.draw(2))
+    hand.remove_card(index = 0)
