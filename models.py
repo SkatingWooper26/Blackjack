@@ -108,6 +108,12 @@ class Deck:
                     for rank in self.RANKS]
 
 
+class Hand:
+    def __init__(self, deck_ref: Deck):
+        self._cards = []
+        self._deck_ref = deck_ref
+
+
 if __name__ == "__main__":
     deck = Deck()
     print(deck.__repr__())
