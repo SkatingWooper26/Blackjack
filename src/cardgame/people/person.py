@@ -26,8 +26,12 @@ class Person:
         return self._hand
 
     @property
-    def cards(self) -> list[Card]:
-        return self._hand.cards
+    def hand_total(self) -> int:
+        return self._hand.total
+
+    @property
+    def valid_hand(self) -> bool:
+        return self._hand.playable
 
     # Other methods
 
