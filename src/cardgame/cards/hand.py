@@ -14,6 +14,9 @@ class Hand:
         if not self._cards:
             return "Empty Hand"
         return ", ".join(str(card) for card in self._cards)
+
+    def __repr__(self) -> str:
+        return f"Hand(cards = {[card.__repr__() for card in self._cards]!r})"
     
     # Properties
 

@@ -12,6 +12,9 @@ class Person:
     def __str__(self) -> str:
         return f"{self._name}: {self._hand}"
 
+    def __repr__(self) -> str:
+        return f"Person(name = {self._name}, hand = {self._hand.__repr__()})"
+
     # Properties
 
     @property

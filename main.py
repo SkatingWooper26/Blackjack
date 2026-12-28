@@ -6,3 +6,4 @@ player = Person("Player")
 
 player.add_cards(deck.draw(2))
 print(player)
+print(player.__repr__())
